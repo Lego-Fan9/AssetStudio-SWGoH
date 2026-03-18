@@ -1,0 +1,85 @@
+﻿namespace AssetStudioGUI
+{
+    partial class VersionEntryForm
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            assetVersionEntryBox = new System.Windows.Forms.TextBox();
+            submitAssetVersion = new System.Windows.Forms.Button();
+            assetVersionEntryLabel = new System.Windows.Forms.Label();
+            SuspendLayout();
+            // 
+            // assetVersionEntryBox
+            // 
+            assetVersionEntryBox.Anchor = System.Windows.Forms.AnchorStyles.None;
+            assetVersionEntryBox.Font = new System.Drawing.Font("Segoe UI", 17F);
+            assetVersionEntryBox.Location = new System.Drawing.Point(200, 203);
+            assetVersionEntryBox.Name = "assetVersionEntryBox";
+            assetVersionEntryBox.Size = new System.Drawing.Size(400, 45);
+            assetVersionEntryBox.TabIndex = 0;
+            // 
+            // submitAssetVersion
+            // 
+            submitAssetVersion.Location = new System.Drawing.Point(335, 254);
+            submitAssetVersion.Name = "submitAssetVersion";
+            submitAssetVersion.Size = new System.Drawing.Size(130, 29);
+            submitAssetVersion.TabIndex = 1;
+            submitAssetVersion.Text = "Submit";
+            submitAssetVersion.UseVisualStyleBackColor = true;
+            submitAssetVersion.Click += submitAssetVersion_Click;
+            // 
+            // assetVersionEntryLabel
+            // 
+            assetVersionEntryLabel.AutoSize = true;
+            assetVersionEntryLabel.Font = new System.Drawing.Font("Segoe UI", 17F);
+            assetVersionEntryLabel.Location = new System.Drawing.Point(267, 139);
+            assetVersionEntryLabel.Name = "assetVersionEntryLabel";
+            assetVersionEntryLabel.Size = new System.Drawing.Size(266, 40);
+            assetVersionEntryLabel.TabIndex = 2;
+            assetVersionEntryLabel.Text = "Enter Asset Version:";
+            // 
+            // VersionEntryForm
+            // 
+            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(800, 450);
+            Controls.Add(assetVersionEntryLabel);
+            Controls.Add(submitAssetVersion);
+            Controls.Add(assetVersionEntryBox);
+            Name = "VersionEntryForm";
+            Text = "VersionEntryForm";
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private System.Windows.Forms.TextBox assetVersionEntryBox;
+        private System.Windows.Forms.Button submitAssetVersion;
+        private System.Windows.Forms.Label assetVersionEntryLabel;
+    }
+}

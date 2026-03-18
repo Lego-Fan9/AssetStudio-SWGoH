@@ -19,6 +19,8 @@ using System.Windows.Forms;
 using static AssetStudioGUI.Studio;
 using Font = AssetStudio.Font;
 using Microsoft.WindowsAPICodePack.Taskbar;
+using AssetStudioGUI.Components;
+
 #if NET472
 using OpenTK;
 using Vector3 = OpenTK.Vector3;
@@ -38,6 +40,9 @@ namespace AssetStudioGUI
         private DirectBitmap imageTexture;
         private string tempClipboard;
         private bool isDarkMode;
+
+        private string SWGoHAssetVersion = string.Empty;
+        private ManifestLoader SWGoHManifestLoader = new ManifestLoader();
 
         #region FMODControl
         private FMOD.System system;
@@ -3176,6 +3181,50 @@ namespace AssetStudioGUI
             GL.BindVertexArray(0);
             GL.Flush();
             glControl1.SwapBuffers();
+        }
+
+        private async void loadSwgohAsset_Click(object sender, EventArgs e)
+        {
+            if (SWGoHAssetVersion == string.Empty)
+            {
+                var versionSelector = new VersionEntryForm();
+                if (versionSelector.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+
+                SWGoHAssetVersion = versionSelector.AssetVersion;
+            }
+
+            if (SWGoHManifestLoader.AssetVersion != SWGoHAssetVersion)
+            {
+                using (var loading = new Loading())
+                {
+                    loading.Show();
+                    loading.Refresh();
+
+                    int result = await Task.Run(async () => await SWGoHManifestLoader.LoadManifest(SWGoHAssetVersion));
+
+                    loading.Close();
+
+                    if (result != 0)
+                    {
+                        MessageBox.Show("Failed to load the manifest!");
+                        return;
+                    } else
+                    {
+                        Console.WriteLine($"Found {SWGoHManifestLoader.Manifest.Records.Count} assets!");
+                    }
+                }
+            }
+
+            var assetSelector = new SWGoHAssetSelector(SWGoHManifestLoader);
+            if (assetSelector.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
+            Console.WriteLine(assetSelector.SelectedAsset);
         }
 
         private void glControl1_MouseWheel(object sender, MouseEventArgs e)

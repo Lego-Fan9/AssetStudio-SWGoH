@@ -43,6 +43,4 @@ The installed files are at C:\Program Files\Autodesk\FBX\FBX SDK\2020.2.1
     cd ..
 
     Write-Host "FBX installation complete."
-} else {
-    Write-Host "FBX already installed."
 }

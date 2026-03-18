@@ -9,13 +9,13 @@
 
 ## SWGoH Features
 * Automatic Bundle Downloading
-  * When running you can select `File -> SWGoH Bundle` and it will help you fetch bundles directly from CG's server.
+  * When running you can select `File -> Load SWGoH Asset` and it will help you fetch bundles directly from CG's server.
   * This will auto resolve external dependency files as well
 
 ## Runtime Requirements
 
 This project only works on Windows.
-You can use [.NET Desktop Runtime 8.0](https://dotnet.microsoft.com/download/dotnet/8.0) or [.NET Desktop Runtime 9.0](https://dotnet.microsoft.com/download/dotnet/9.0). 
+You need [.NET Desktop Runtime 8.0](https://dotnet.microsoft.com/download/dotnet/8.0) or newer
 
 ## Build
 

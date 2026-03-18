@@ -43,7 +43,7 @@ function Check-FBX {
         }
     }
 
-    Write-Host "To automatically install, run setupfbx.ps1, pass the -InstallFBX flag, or use the directions below."
+    Write-Host "To automatically install, run setupfbx.ps1, pass the -InstallFBX flag to this script, or use the directions below."
 
     foreach ($entry in $missing) {
         switch ($entry) {
@@ -95,6 +95,7 @@ function Main {
 
     & $msBuildPath "AssetStudio.sln" `
         /t:AssetStudioGUI:publish `
+        /t:restore `
         /p:Configuration=Release `
         /p:TargetFramework=net8.0-windows `
         /p:SelfContained=false `
@@ -102,6 +103,9 @@ function Main {
         /verbosity:minimal
 
     Write-Host "Build complete!"
+
+    $publishPath = Resolve-Path "AssetStudioGUI\$OutputDir"
+    Write-Host "File was written to $publishPath\AssetStudioModGUI.exe"
 }
 
 if (-Not $IsWindows) {
