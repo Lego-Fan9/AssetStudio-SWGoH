@@ -10,7 +10,6 @@
 ## SWGoH Features
 * Automatic Bundle Downloading
   * When running you can select `File -> Load SWGoH Asset` and it will help you fetch bundles directly from CG's server.
-  * This will auto resolve external dependency files as well
 
 ## Runtime Requirements
 

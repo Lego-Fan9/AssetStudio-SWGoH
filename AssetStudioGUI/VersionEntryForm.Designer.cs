@@ -28,25 +28,27 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VersionEntryForm));
             assetVersionEntryBox = new System.Windows.Forms.TextBox();
             submitAssetVersion = new System.Windows.Forms.Button();
             assetVersionEntryLabel = new System.Windows.Forms.Label();
+            btnGetVersionFromGithub = new System.Windows.Forms.Button();
             SuspendLayout();
             // 
             // assetVersionEntryBox
             // 
             assetVersionEntryBox.Anchor = System.Windows.Forms.AnchorStyles.None;
             assetVersionEntryBox.Font = new System.Drawing.Font("Segoe UI", 17F);
-            assetVersionEntryBox.Location = new System.Drawing.Point(200, 203);
+            assetVersionEntryBox.Location = new System.Drawing.Point(96, 140);
             assetVersionEntryBox.Name = "assetVersionEntryBox";
             assetVersionEntryBox.Size = new System.Drawing.Size(400, 45);
             assetVersionEntryBox.TabIndex = 0;
             // 
             // submitAssetVersion
             // 
-            submitAssetVersion.Location = new System.Drawing.Point(335, 254);
+            submitAssetVersion.Location = new System.Drawing.Point(306, 191);
             submitAssetVersion.Name = "submitAssetVersion";
-            submitAssetVersion.Size = new System.Drawing.Size(130, 29);
+            submitAssetVersion.Size = new System.Drawing.Size(190, 29);
             submitAssetVersion.TabIndex = 1;
             submitAssetVersion.Text = "Submit";
             submitAssetVersion.UseVisualStyleBackColor = true;
@@ -56,22 +58,36 @@
             // 
             assetVersionEntryLabel.AutoSize = true;
             assetVersionEntryLabel.Font = new System.Drawing.Font("Segoe UI", 17F);
-            assetVersionEntryLabel.Location = new System.Drawing.Point(267, 139);
+            assetVersionEntryLabel.Location = new System.Drawing.Point(163, 78);
             assetVersionEntryLabel.Name = "assetVersionEntryLabel";
             assetVersionEntryLabel.Size = new System.Drawing.Size(266, 40);
             assetVersionEntryLabel.TabIndex = 2;
             assetVersionEntryLabel.Text = "Enter Asset Version:";
             // 
+            // btnGetVersionFromGithub
+            // 
+            btnGetVersionFromGithub.Location = new System.Drawing.Point(96, 191);
+            btnGetVersionFromGithub.Name = "btnGetVersionFromGithub";
+            btnGetVersionFromGithub.Size = new System.Drawing.Size(190, 29);
+            btnGetVersionFromGithub.TabIndex = 3;
+            btnGetVersionFromGithub.Text = "Get Version from GitHub";
+            btnGetVersionFromGithub.UseVisualStyleBackColor = true;
+            btnGetVersionFromGithub.Click += btnGetVersionFromGithub_Click;
+            // 
             // VersionEntryForm
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(800, 450);
+            ClientSize = new System.Drawing.Size(592, 324);
+            Controls.Add(btnGetVersionFromGithub);
             Controls.Add(assetVersionEntryLabel);
             Controls.Add(submitAssetVersion);
             Controls.Add(assetVersionEntryBox);
+            Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             Name = "VersionEntryForm";
-            Text = "VersionEntryForm";
+            ShowInTaskbar = false;
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            Text = "AssetStudioGUI-SWGoH - Enter Asset Version";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -81,5 +97,6 @@
         private System.Windows.Forms.TextBox assetVersionEntryBox;
         private System.Windows.Forms.Button submitAssetVersion;
         private System.Windows.Forms.Label assetVersionEntryLabel;
+        private System.Windows.Forms.Button btnGetVersionFromGithub;
     }
 }

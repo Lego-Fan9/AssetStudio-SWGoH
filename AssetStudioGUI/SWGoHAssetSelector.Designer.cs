@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SWGoHAssetSelector));
             swgohAssetSelectorList = new System.Windows.Forms.ListView();
             assetSelectorColumn1 = new System.Windows.Forms.ColumnHeader();
             searchBar = new System.Windows.Forms.TextBox();
@@ -52,7 +53,7 @@
             // 
             // assetSelectorColumn1
             // 
-            assetSelectorColumn1.Text = "";
+            assetSelectorColumn1.Text = "Select a Bundle";
             assetSelectorColumn1.Width = 528;
             // 
             // searchBar
@@ -60,6 +61,7 @@
             searchBar.Location = new System.Drawing.Point(0, 1);
             searchBar.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             searchBar.Name = "searchBar";
+            searchBar.PlaceholderText = "Search";
             searchBar.Size = new System.Drawing.Size(804, 27);
             searchBar.TabIndex = 1;
             searchBar.TextChanged += searchBar_TextChanged;
@@ -71,9 +73,11 @@
             ClientSize = new System.Drawing.Size(800, 562);
             Controls.Add(searchBar);
             Controls.Add(swgohAssetSelectorList);
+            Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             Name = "SWGoHAssetSelector";
-            Text = "SWGoHAssetSelector";
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            Text = "AssetStudioGUI-SWGoH - Select Bundle";
             Load += SWGoHAssetSelector_Load;
             ResumeLayout(false);
             PerformLayout();

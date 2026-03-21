@@ -140,7 +140,7 @@ namespace AssetStudioGUI
             ApplyColorTheme(out isDarkMode);
 
             var appAssembly = typeof(Program).Assembly.GetName();
-            guiTitle = $"{appAssembly.Name} v{appAssembly.Version}";
+            guiTitle = $"{appAssembly.Name} v{appAssembly.Version} SWGoH Mod";
             Text = guiTitle;
 
             delayTimer = new System.Timers.Timer(800);
@@ -284,7 +284,7 @@ namespace AssetStudioGUI
 
             var (productName, treeNodeCollection) = await Task.Run(BuildAssetData);
             var typeMap = await Task.Run(BuildClassStructure);
-            productName = string.IsNullOrEmpty(productName) ? "no productName" : productName;
+            productName = string.IsNullOrEmpty(productName) ? "SWGoH" : productName;
             if (isDarkMode)
                 Progress.Reset();
 
@@ -975,7 +975,7 @@ namespace AssetStudioGUI
                 var bitmap = new DirectBitmap(image);
                 image.Dispose();
 
-                assetItem.InfoText = 
+                assetItem.InfoText =
                     $"Width: {m_Texture2D.m_Width}" +
                     $"\nHeight: {m_Texture2D.m_Height}" +
                     $"\nFormat: {m_Texture2D.m_TextureFormat}";
@@ -1183,7 +1183,7 @@ namespace AssetStudioGUI
             _ = system.getMasterChannelGroup(out var channelGroup);
             result = system.playSound(sound, channelGroup, paused, out channel);
             if (ERRCHECK(result)) return;
-            if (!paused) 
+            if (!paused)
             {
                 timer.Start();
             }
@@ -2035,7 +2035,7 @@ namespace AssetStudioGUI
                         var regexOptions = RegexOptions.IgnoreCase | RegexOptions.Singleline;
                         try
                         {
-                            visibleAssets = mode == ListSearchFilterMode.RegexName 
+                            visibleAssets = mode == ListSearchFilterMode.RegexName
                                 ? visibleAssets.FindAll(x => Regex.IsMatch(x.Text, pattern, regexOptions))
                                 : visibleAssets.FindAll(x => Regex.IsMatch(x.SubItems[1].Text, pattern, regexOptions));
 
@@ -2494,7 +2494,7 @@ namespace AssetStudioGUI
                 case CompressionType.Lzma: return 4;
                 case CompressionType.Lz4:
                 case CompressionType.Lz4HC: return 3;
-                case CompressionType.Zstd:  return 1;
+                case CompressionType.Zstd: return 1;
                 case CompressionType.Oodle: return 2;
                 default: throw new NotSupportedException();
             }
@@ -3198,24 +3198,19 @@ namespace AssetStudioGUI
 
             if (SWGoHManifestLoader.AssetVersion != SWGoHAssetVersion)
             {
-                using (var loading = new Loading())
+
+                int result = await Task.Run(async () => await SWGoHManifestLoader.LoadManifest(SWGoHAssetVersion));
+
+                if (result != 0)
                 {
-                    loading.Show();
-                    loading.Refresh();
-
-                    int result = await Task.Run(async () => await SWGoHManifestLoader.LoadManifest(SWGoHAssetVersion));
-
-                    loading.Close();
-
-                    if (result != 0)
-                    {
-                        MessageBox.Show("Failed to load the manifest!");
-                        return;
-                    } else
-                    {
-                        Logger.Info($"Found {SWGoHManifestLoader.Manifest.Records.Count} SWGoH assets!");
-                    }
+                    MessageBox.Show("Failed to load the manifest!");
+                    return;
                 }
+                else
+                {
+                    Logger.Info($"Found {SWGoHManifestLoader.Manifest.Records.Count} SWGoH assets!");
+                }
+
             }
 
             var assetSelector = new SWGoHAssetSelector(SWGoHManifestLoader);
