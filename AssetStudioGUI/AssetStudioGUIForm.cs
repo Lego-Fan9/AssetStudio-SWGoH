@@ -3213,7 +3213,7 @@ namespace AssetStudioGUI
                         return;
                     } else
                     {
-                        Console.WriteLine($"Found {SWGoHManifestLoader.Manifest.Records.Count} assets!");
+                        Logger.Info($"Found {SWGoHManifestLoader.Manifest.Records.Count} SWGoH assets!");
                     }
                 }
             }
@@ -3224,7 +3224,15 @@ namespace AssetStudioGUI
                 return;
             }
 
-            Console.WriteLine(assetSelector.SelectedAsset);
+            Logger.Info($"Loading {assetSelector.SelectedAsset} from SWGoH assets");
+
+            var bundleLoader = new BundleLoader(SWGoHManifestLoader);
+            using (var tempFolder = await bundleLoader.GetAssetFolder(assetSelector.SelectedAsset))
+            {
+                ResetForm();
+                await Task.Run(() => assetsManager.LoadFilesAndFolders(out openDirectoryBackup, tempFolder.Folder));
+                BuildAssetStructures();
+            }
         }
 
         private void glControl1_MouseWheel(object sender, MouseEventArgs e)

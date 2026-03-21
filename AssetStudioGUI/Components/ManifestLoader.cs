@@ -13,9 +13,11 @@ namespace AssetStudioGUI.Components
     {
         public RawAssetManifest Manifest { get; private set; }
         public string AssetVersion { get; private set; }
+        public List<string> ValidBundles { get; private set; }
         public ManifestLoader() 
         {
             AssetVersion = "0";
+            ValidBundles = [];
         }
         public async Task<int> LoadManifest(string version)
         {
@@ -27,6 +29,16 @@ namespace AssetStudioGUI.Components
                 {
                     var stream = await client.GetStreamAsync(url);
                     Manifest = Serializer.Deserialize<RawAssetManifest>(stream);
+
+                    foreach (var record in Manifest.Records)
+                    {
+                        if (record.Name.StartsWith("audio_"))
+                        {
+                            continue;
+                        }
+
+                        ValidBundles.Add(record.Name);
+                    }
 
                     AssetVersion = version;
                     return 0;

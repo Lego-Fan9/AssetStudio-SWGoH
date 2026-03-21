@@ -31,6 +31,7 @@ namespace AssetStudioGUI
         {
             swgohAssetSelectorList.VirtualMode = true;
             swgohAssetSelectorList.RetrieveVirtualItem += SwgohAssetSelectorList_RetrieveVirtualItem;
+            PopulateList();
         }
         private void SwgohAssetSelectorList_RetrieveVirtualItem(object sender, RetrieveVirtualItemEventArgs e)
         {
@@ -61,8 +62,6 @@ namespace AssetStudioGUI
             {
                 int selectedIndex = swgohAssetSelectorList.SelectedIndices[0];
                 SelectedAsset = filteredRecords[selectedIndex].Name;
-
-                MessageBox.Show("You selected: " + SelectedAsset);
 
                 this.DialogResult = DialogResult.OK;
                 this.Close();
