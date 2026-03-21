@@ -105,7 +105,7 @@ function Main {
     Write-Host "Build complete!"
 
     $publishPath = Resolve-Path "AssetStudioGUI\$OutputDir"
-    Write-Host "File was written to $publishPath\AssetStudioModGUI.exe"
+    Write-Host "File was written to $publishPath\AssetStudioModGUI-SWGoH.exe"
 }
 
 if (-Not $IsWindows) {
