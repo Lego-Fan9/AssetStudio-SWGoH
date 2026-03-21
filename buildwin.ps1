@@ -104,7 +104,12 @@ function Main {
 
     Write-Host "Build complete!"
 
-    $publishPath = Resolve-Path "AssetStudioGUI\$OutputDir"
+    $publishPath
+    if ([System.IO.Path]::IsPathRooted($OutputDir)) {
+        $publishPath = Resolve-Path $OutputDir
+    } else {
+        $publishPath = Resolve-Path "AssetStudioGUI\$OutputDir"
+    }
     Write-Host "File was written to $publishPath\AssetStudioModGUI-SWGoH.exe"
 }
 
